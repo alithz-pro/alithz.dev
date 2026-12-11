@@ -19,10 +19,16 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
   title: "Ali Taherzadeh | Systems, DevOps & Applied AI Engineer",
   description:
-    "Portfolio of Ali Taherzadeh (alithz.dev) — CS undergraduate at Shahid Beheshti University, Full-Stack & DevOps Team Lead, and Audio Signal Processing & RAG Researcher.",
+    "Portfolio of Ali Taherzadeh (alithz.dev) — CS undergraduate at Shahid Beheshti University, Full-Stack & DevOps Team Lead, and AI Engineer across ML/RL, CV, NLP, Speech & Agentic RAG.",
+  icons: {
+    icon: [{ url: `${basePath}/icon.svg`, type: "image/svg+xml" }],
+    shortcut: `${basePath}/icon.svg`,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
