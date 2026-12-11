@@ -39,6 +39,8 @@ export interface ReferenceItem {
   contact?: string;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const PROFILE = {
   name: "Ali Taherzadeh",
   handle: "alithz.dev",
@@ -57,7 +59,7 @@ export const PROFILE = {
   github: "https://github.com/alithz-pro",
   linkedin: "https://www.linkedin.com/in/alithz",
   telegram: "https://t.me/alithz-pro",
-  cvHref: "/Ali_Taherzadeh_CV.pdf",
+  cvHref: `${BASE_PATH}/Ali_Taherzadeh_CV.pdf`,
   education: {
     university: "Shahid Beheshti University",
     degree: "B.Sc. in Computer Science",

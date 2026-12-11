@@ -19,11 +19,17 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
-## Production Build
+## Production Build & Static Export
 
 ```bash
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run start
 ```
+
+This generates a static export in `./out` configured for both root domains and GitHub Pages subpaths via `NEXT_PUBLIC_BASE_PATH`.
+
+## GitHub Pages Deployment
+
+Pushes to `main` automatically trigger [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which configures `NEXT_PUBLIC_BASE_PATH` dynamically via `actions/configure-pages`, exports `./out`, and deploys to GitHub Pages.
+
