@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# alithz.dev — Ali Taherzadeh Portfolio
 
-## Getting Started
+Personal engineering, DevOps, and applied AI portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **React Three Fiber + custom GLSL shaders**, **Lenis**, and **GSAP ScrollTrigger**.
 
-First, run the development server:
+## Highlights
+
+- **Interactive 3D WebGL Hero (`HeroScene3D`)** — Custom GLSL harmonic displacement shader with pointer tracking, orbiting instanced particles, 3 interactive domain modes, and `IntersectionObserver`-gated rendering.
+- **Systems & Signal Bento Grid** — Production Full-Stack & Clean Architecture (`cafochino.com`), interactive DevOps pipeline stage inspector, academic credentials, and applied AI coverage across **ML/RL, Computer Vision, NLP, Speech & Signal Processing, and AI Agents**.
+- **Interactive Engineering Labs** — Simulated NASA C-MAPSS Remaining Useful Life & Conformal Prediction scrubber (`Jet Engine Hospital`), acoustic modal spectrogram & Web Audio synthesizer (`Dastgah AI`), Cafochino Edge/Docker & RAG inspector, Social-Commerce LLM extractor demo, and a playable `Tetris CLI` canvas tribute.
+- **`Ctrl+K` Console & `alithz-sh` Terminal** — Native `<dialog>` command palette with quick section/project navigation, CV download, motion pause/play control, and an interactive CLI (`whoami`, `ls projects`, `research`, `stack --devops`, `teaching`, `references`).
+- **Accessibility & Modern Web Standards** — Native `<dialog>` top-layer focus/scroll containment, `document.startViewTransition()` category transitions, progressive CSS scroll-driven reveals, `prefers-reduced-motion` support, and visible motion pause controls.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run start
+```
