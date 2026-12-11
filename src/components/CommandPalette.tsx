@@ -224,7 +224,10 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       );
     } else if (lower === "references") {
       output = REFERENCES.map(
-        (r) => `${r.name} — ${r.title} (${r.affiliation})${r.contact ? ` [${r.contact}]` : ""}`,
+        (r) =>
+          `${r.name} — ${r.title} (${r.affiliation})${r.contact ? ` [${r.contact}]` : ""}${
+            r.linkedin ? ` [LinkedIn: ${r.linkedin}]` : ""
+          }`,
       );
     } else {
       output = [`Command not found: "${cmd}". Type "help" to list commands.`];

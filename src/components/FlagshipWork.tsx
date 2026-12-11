@@ -12,6 +12,7 @@ import {
   CafochinoArchLab,
   DastgahSpectrogramLab,
   JetEngineRulLab,
+  OmertaAgentLab,
   SocialCommerceLab,
 } from "./InteractiveLabs";
 
@@ -25,6 +26,8 @@ function renderLab(lab?: ProjectItem["interactiveLab"]) {
   switch (lab) {
     case "cafochino-arch":
       return <CafochinoArchLab />;
+    case "omerta-agents":
+      return <OmertaAgentLab />;
     case "jet-engine-rul":
       return <JetEngineRulLab />;
     case "dastgah-spectrogram":
@@ -480,11 +483,24 @@ export function FlagshipWork() {
                 className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0b1120] p-5"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="font-display text-lg font-bold text-slate-100">{item.title}</h4>
-                    <span className="font-mono-tech text-xs text-slate-400 tabular-nums">
-                      {item.year}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      {item.repoUrl && (
+                        <a
+                          href={item.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-mono-tech text-xs text-sky-300 hover:underline"
+                        >
+                          <span>GitHub</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                      <span className="font-mono-tech text-xs text-slate-400 tabular-nums">
+                        {item.year}
+                      </span>
+                    </div>
                   </div>
                   <p className="mt-1 font-mono-tech text-xs text-sky-300">{item.stack}</p>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{item.note}</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Activity, Pause, Play, Radio, ServerCog, Sparkles } from "lucide-react";
+import { Activity, Bot, Pause, Play, Radio, ServerCog, Sparkles } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
 /* 1. Jet Engine Hospital — Simulated NASA C-MAPSS RUL + Conformal Scrubber   */
@@ -357,6 +357,117 @@ export function CafochinoArchLab() {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. OMERTA — Multi-Agent AI Mafia Game Decision Loop Inspector              */
+/* -------------------------------------------------------------------------- */
+const OMERTA_AGENTS = [
+  {
+    id: "godfather",
+    name: "Agent Don (Mafia)",
+    persona: "Calculated Diplomat",
+    dayStance: "Deflects suspicion onto quiet town players while mirroring consensus.",
+    nightAction: "Coordinates silent elimination target with high-credibility cover.",
+    trustScore: "0.78",
+  },
+  {
+    id: "detective",
+    name: "Agent Investigator",
+    persona: "Bayesian Analyst",
+    dayStance: "Cross-checks voting contradictions across previous council rounds.",
+    nightAction: "Queries alignment signal on top-entropy suspect.",
+    trustScore: "0.91",
+  },
+  {
+    id: "human",
+    name: "Human Player",
+    persona: "Unscripted Wildcard",
+    dayStance: "Injects unpredictable persuasion & social bluffing into the agent loop.",
+    nightAction: "Acts outside LLM priors, forcing agents to re-evaluate belief states.",
+    trustScore: "0.54",
+  },
+];
+
+export function OmertaAgentLab() {
+  const [phase, setPhase] = useState<"day" | "night">("day");
+  const [selectedAgent, setSelectedAgent] = useState(OMERTA_AGENTS[0].id);
+  const current = OMERTA_AGENTS.find((a) => a.id === selectedAgent) ?? OMERTA_AGENTS[0];
+
+  return (
+    <div className="rounded-xl border border-slate-800 bg-[#060913] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Bot className="h-4 w-4 text-rose-300" aria-hidden="true" />
+          <span className="font-mono-tech text-xs font-semibold text-slate-200">
+            OMERTA Multi-Agent Loop Preview
+          </span>
+        </div>
+
+        <div className="flex rounded-lg border border-slate-800 bg-[#090e1a] p-0.5" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={phase === "day"}
+            onClick={() => setPhase("day")}
+            className={`rounded-md px-2.5 py-1 font-mono-tech text-xs transition-colors ${
+              phase === "day" ? "bg-sky-500/20 text-sky-300" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            Day Council
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={phase === "night"}
+            onClick={() => setPhase("night")}
+            className={`rounded-md px-2.5 py-1 font-mono-tech text-xs transition-colors ${
+              phase === "night" ? "bg-rose-500/20 text-rose-300" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            Night Phase
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3" role="group" aria-label="Select OMERTA participant">
+        {OMERTA_AGENTS.map((agent) => {
+          const active = agent.id === selectedAgent;
+          return (
+            <button
+              key={agent.id}
+              type="button"
+              onClick={() => setSelectedAgent(agent.id)}
+              aria-pressed={active}
+              className={`rounded-lg border px-3 py-2 text-left font-mono-tech text-xs transition-colors ${
+                active
+                  ? "border-sky-400/50 bg-sky-500/15 text-slate-100"
+                  : "border-slate-800 bg-[#090e1a] text-slate-300 hover:border-slate-700"
+              }`}
+            >
+              <p className="font-semibold">{agent.name}</p>
+              <p className="mt-0.5 text-[10px] text-slate-400">{agent.persona}</p>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-[#090e1a] p-3 sm:flex-row sm:items-center">
+        <div>
+          <p className="font-mono-tech text-[11px] text-sky-300">
+            {phase === "day" ? "Public Council Reasoning" : "Covert Night Strategy"}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-slate-300">
+            {phase === "day" ? current.dayStance : current.nightAction}
+          </p>
+        </div>
+        <div className="shrink-0 rounded-md border border-slate-800 bg-[#060913] px-2.5 py-1.5 text-center font-mono-tech tabular-nums">
+          <p className="text-[10px] text-slate-400">Credibility</p>
+          <p className="text-xs font-bold text-emerald-300">{current.trustScore}</p>
+        </div>
+      </div>
     </div>
   );
 }

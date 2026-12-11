@@ -135,14 +135,26 @@ export function TechMatrixFooter() {
                     <p className="font-display text-base font-bold text-slate-100">{ref.name}</p>
                     <p className="mt-1 text-xs text-slate-300">{ref.title}</p>
                     <p className="mt-0.5 text-xs text-slate-400">{ref.affiliation}</p>
-                    {ref.contact && (
-                      <a
-                        href={`mailto:${ref.contact}`}
-                        className="mt-2 inline-block font-mono-tech text-xs text-sky-300 hover:underline"
-                      >
-                        {ref.contact}
-                      </a>
-                    )}
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                      {ref.contact && (
+                        <a
+                          href={`mailto:${ref.contact}`}
+                          className="inline-block font-mono-tech text-xs text-sky-300 hover:underline"
+                        >
+                          {ref.contact}
+                        </a>
+                      )}
+                      {ref.linkedin && (
+                        <a
+                          href={ref.linkedin}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-block font-mono-tech text-xs text-indigo-300 hover:underline"
+                        >
+                          LinkedIn
+                        </a>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>

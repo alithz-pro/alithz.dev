@@ -13,7 +13,12 @@ export interface ProjectItem {
   badge?: string;
   liveUrl?: string;
   repoUrl?: string;
-  interactiveLab?: "cafochino-arch" | "jet-engine-rul" | "dastgah-spectrogram" | "social-commerce-parser";
+  interactiveLab?:
+    | "cafochino-arch"
+    | "omerta-agents"
+    | "jet-engine-rul"
+    | "dastgah-spectrogram"
+    | "social-commerce-parser";
 }
 
 export interface ExperienceItem {
@@ -37,6 +42,7 @@ export interface ReferenceItem {
   title: string;
   affiliation: string;
   contact?: string;
+  linkedin?: string;
 }
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -90,6 +96,23 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       "Technical leadership across architecture reviews, deployment discipline, and full-stack feature delivery.",
     ],
     stack: ["Django", "React", "PostgreSQL", "Docker", "Nginx", "CI/CD", "Cloudflare", "RAG", "Vector DB", "LLM"],
+  },
+  {
+    id: "omerta",
+    title: "OMERTA",
+    subtitle: "Multi-Agent AI Mafia Game (Ongoing)",
+    category: "ai-signal",
+    period: "2026 – Present",
+    org: "Independent AI Systems Project",
+    badge: "Multi-Agent AI · Ongoing",
+    interactiveLab: "omerta-agents",
+    summary:
+      "Developing a human–AI hybrid Mafia social-deduction game where autonomous AI agents and human players compete, deceive, and reason together.",
+    architectureHighlights: [
+      "Designing agentic decision-making architectures with distinct agent personas, strategic reasoning, and memory.",
+      "Building stateful multi-agent interaction loops across day council debates and night covert actions.",
+    ],
+    stack: ["Multi-Agent AI Systems", "Agentic Workflows", "LLMs", "Persona Modeling"],
   },
   {
     id: "jet-engine-hospital",
@@ -171,6 +194,7 @@ export const ARCHIVE_PROJECTS = [
     stack: "Java · JavaFX · PostgreSQL · OOP",
     year: "2024",
     award: "2nd Place Project Award (SBU)",
+    repoUrl: "https://github.com/alithz-pro/Youtube-Clone",
     note: "Full-featured desktop media client backed by PostgreSQL relational storage.",
   },
   {
@@ -178,18 +202,21 @@ export const ARCHIVE_PROJECTS = [
     stack: "C++ · Terminal UI",
     year: "2023",
     award: "2nd Place Project Award (SBU)",
+    repoUrl: "https://github.com/alithz-pro/Tetris-Clone",
     note: "Real-time terminal Tetris engine awarded 2nd Place among all course projects.",
   },
   {
     title: "Reddit-Clone CLI",
     stack: "Java · OOP",
     year: "2024",
+    repoUrl: "https://github.com/alithz-pro/Reddit-Clone_CLI",
     note: "Modular command-line discussion platform applying clean object-oriented design.",
   },
   {
     title: "Simple Online Shop Web API",
     stack: "C# · .NET · Code-First EF · Swagger",
     year: "2022",
+    repoUrl: "https://github.com/alithz-pro/OnlineShop-DotNet",
     note: "Repository, Factory, Unit of Work, and DDD patterns with OpenAPI documentation.",
   },
 ];
@@ -284,8 +311,10 @@ export const TECH_MATRIX: TechGroup[] = [
   {
     id: "ai-signal",
     label: "AI, ML & Signal Processing",
-    summary: "From acoustic feature extraction to production RAG retrieval.",
+    summary: "From multi-agent workflows and RAG retrieval to acoustic feature extraction.",
     items: [
+      "Multi-Agent AI Systems",
+      "Agentic Workflows",
       "RAG & Vector DBs",
       "LLM Integration",
       "Recommender Systems",
@@ -391,5 +420,7 @@ export const REFERENCES: ReferenceItem[] = [
     name: "Eng. Ali Mohammad Bahmanyar",
     title: "Senior Software Architect & Master Trainer",
     affiliation: "Tehran Institute of Technology (MFT ICT)",
+    contact: "bahmanyar.a.m@gmail.com",
+    linkedin: "https://www.linkedin.com/in/ali-mohammad-bahmanyar-614570119/",
   },
 ];
