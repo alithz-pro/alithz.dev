@@ -115,6 +115,23 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     stack: ["Multi-Agent AI Systems", "Agentic Workflows", "LLMs", "Persona Modeling"],
   },
   {
+    id: "pico",
+    title: "PICO (Picko)",
+    subtitle: "Agentic E-Commerce & MCP Shopping Mission Orchestrator",
+    category: "ai-signal",
+    period: "Dec 2026 – Present",
+    org: "Personal Agentic AI Product (Architected)",
+    badge: "Agentic AI · MCP · LangGraph",
+    summary:
+      "Architecting a mission-oriented, unbiased agentic shopping assistant for Persian e-commerce. Orchestrates multi-source product research, inflation-aware price diagnostics, multi-store cart optimization, and OTP-gated checkout preparation via Model Context Protocol (MCP) adapters and LLMs.",
+    architectureHighlights: [
+      "Stateful LangGraph Supervisor Graph with parallel fan-out across Persian tech review media (Zoomit, Digiato, Mobile.ir), price/macro feeds (Torob, Digikala, TGJU), BNPL (Technolife), and used markets (Divar).",
+      "Anti-lock-in MCP Adapter Layer (FastMCP / uvx) featuring Redis TTL caching, per-source circuit breakers, and split-tunnel routing.",
+      "Deterministic Python Universal Cart Optimizer paired with AsyncPostgresSaver checkpoints, AES-256-GCM session vault, and human-in-the-loop OTP & CheckoutMandate interrupt gates prior to payment.",
+    ],
+    stack: ["LangGraph", "MCP", "FastMCP", "FastAPI", "PostgreSQL", "pgvector", "Redis", "Next.js", "LLMs"],
+  },
+  {
     id: "jet-engine-hospital",
     title: "Jet Engine Hospital",
     subtitle: "Predictive Maintenance & Early-Warning ML System",
@@ -132,6 +149,23 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       "Interactive diagnostic telemetry dashboard served via Streamlit for rapid maintenance triage.",
     ],
     stack: ["Python", "scikit-learn", "Multi-Task ML", "Conformal Prediction", "Anomaly Detection", "Streamlit"],
+  },
+  {
+    id: "github-duplicate-issue-finder",
+    title: "GitHub Duplicate Issue Finder",
+    subtitle: "NLP Semantic Search, BM25 & Hybrid RRF CLI",
+    category: "ai-signal",
+    period: "Dec 2026",
+    org: "Open-Source NLP / IR Tooling",
+    badge: "NLP · Hybrid Retrieval",
+    repoUrl: "https://github.com/alithz-pro/github-duplicate-issue-finder",
+    summary:
+      "Built a Python 3.13 CLI retrieving duplicate earlier bug reports from local GitHub issue snapshots using lexical BM25, a quantized CPU ONNX sentence encoder (BGE-small-en-v1.5-onnx-Q), and Hybrid Reciprocal Rank Fusion (RRF) with strict temporal cutoff replay.",
+    architectureHighlights: [
+      "Offline-capable CPU semantic pipeline embedding issue titles and bodies with BGE-small (~66 MB ONNX) alongside BM25 and Hybrid RRF fusion.",
+      "Benchmarked on 32,828 VS Code issues (GitBugs corpus, held-out duplicate queries): semantic search reached 0.3539 MRR at 128.6 ms median warm latency (vs. 0.3334 MRR / 1,505.3 ms BM25; 0.3499 MRR Hybrid RRF; Recall@5 2/6).",
+    ],
+    stack: ["Python", "NLP", "ONNX Runtime", "BGE-small", "BM25", "Hybrid RRF", "uv", "pytest", "ruff"],
   },
   {
     id: "dastgah-music-ai",
@@ -315,8 +349,13 @@ export const TECH_MATRIX: TechGroup[] = [
     items: [
       "Multi-Agent AI Systems",
       "Agentic Workflows",
+      "LangGraph",
+      "MCP (Model Context Protocol)",
       "RAG & Vector DBs",
+      "pgvector",
       "LLM Integration",
+      "BM25 & Hybrid Retrieval (RRF)",
+      "ONNX Runtime",
       "Recommender Systems",
       "PyTorch",
       "TensorFlow",
