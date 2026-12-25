@@ -69,7 +69,7 @@ export function BentoIdentity() {
               </div>
 
               <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-slate-300">
-                Leading engineering for <strong className="font-semibold text-slate-100">Cafochino</strong> at Noavaran Hoosh Beheshti (SBU Science &amp; Tech Park), shipping Django, React, and PostgreSQL features alongside ASP.NET Core / EF Core platforms structured with Domain-Driven Design (DDD), Repository, and Unit of Work patterns.
+                Leading engineering for <strong className="font-semibold text-slate-100">Cafochino</strong> at Noavaran Hoosh Beheshti (under Senior Lead Dr. Saeed Reza Kheradpisheh), shipping Django, React, and PostgreSQL features alongside ASP.NET Core / EF Core platforms structured with Domain-Driven Design (DDD), Repository, and Unit of Work patterns.
               </p>
             </div>
 
